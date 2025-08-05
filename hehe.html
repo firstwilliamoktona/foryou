@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confess to You</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0f0f0f;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .confess-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .confess-word {
+      position: absolute;
+      color: white;
+      font-size: 1.2rem;
+      opacity: 0.1;
+      animation: floatWord 20s linear infinite;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .confess-word.blur {
+      filter: blur(2px);
+      opacity: 0.05;
+    }
+
+    @keyframes floatWord {
+      from {
+        transform: translateY(100vh) translateX(0);
+      }
+      to {
+        transform: translateY(-100vh) translateX(30vw);
+      }
+    }
+
+    .text-container {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 2.5rem;
+      z-index: 3;
+      animation: fadeIn 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    #hearts-container img {
+      position: absolute;
+      width: 40px;
+      animation: fall linear infinite;
+      z-index: 2;
+    }
+
+    .heart-blur {
+      filter: blur(2px);
+      opacity: 0.4;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .text-container {
+        font-size: 2rem;
+      }
+
+      .confess-word {
+        font-size: 1rem;
+      }
+
+      #hearts-container img {
+        width: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .text-container {
+        font-size: 1.5rem;
+      }
+
+      .confess-word {
+        font-size: 0.8rem;
+      }
+
+      #hearts-container img {
+        width: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Musik autoplay -->
+  <audio id="backgroundMusic" autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Background kata-kata -->
+  <div class="confess-bg" id="confess-bg"></div>
+
+  <!-- Teks utama -->
+  <div class="text-container">
+    <h1 id="loveText">Heii</h1>
+  </div>
+
+  <!-- Hati jatuh -->
+  <div id="hearts-container"></div>
+
+  <script>
+    // Teks berganti
+    const texts = [
+      "Hei...",
+      "You know what ?",
+      "I think",
+      "I have a crush on you 😳",
+      "💐💐💐",
+      "Will you be mine? 💌"
+    ];
+    let index = 0;
+    const loveText = document.getElementById("loveText");
+    setInterval(() => {
+      index = (index + 1) % texts.length;
+      loveText.textContent = texts[index];
+    }, 3000);
+
+    // Gambar hati jatuh
+    function createHeart() {
+      const heart = document.createElement("img");
+      heart.src = "love.png";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (8 + Math.random() * 6) + "s";
+
+      // Blur acak
+      if (Math.random() > 0.5) {
+        heart.classList.add("heart-blur");
+      }
+
+      document.getElementById("hearts-container").appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+
+    // Kata-kata mengambang
+    const bg = document.getElementById("confess-bg");
+    const words = [
+      "I love you", "Be mine", "I miss you", "You’re amazing",
+      "My heart is yours", "Forever yours", "I admire you", "Will you be mine?",
+      "Thinking of you", "Always with you", "You complete me", "You’re the one"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+      const span = document.createElement("span");
+      span.className = "confess-word";
+      if (Math.random() > 0.5) span.classList.add("blur");
+      span.textContent = words[Math.floor(Math.random() * words.length)];
+      span.style.top = Math.random() * 200 + "vh";
+      span.style.left = Math.random() * 200 + "vw";
+      span.style.fontSize = (0.8 + Math.random() * 1) + "rem";
+      span.style.animationDuration = (10 + Math.random() * 20) + "s";
+      bg.appendChild(span);
+    }
+  </script>
+</body>
+</html>
